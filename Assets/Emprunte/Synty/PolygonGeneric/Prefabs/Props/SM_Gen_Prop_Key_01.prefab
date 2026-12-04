@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 6258098451408539414}
   - component: {fileID: 7023048021393785011}
   - component: {fileID: 5085153037584905337}
-  - component: {fileID: 1109929177}
+  - component: {fileID: 6220356041488996067}
+  - component: {fileID: 1072551961865168220}
   m_Layer: 0
   m_Name: SM_Gen_Prop_Key_01
   m_TagString: Untagged
@@ -59,6 +60,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -80,12 +86,14 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1109929177
-MeshCollider:
+--- !u!136 &6220356041488996067
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -99,10 +107,23 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6944109869336751594, guid: 3ed9993fb72d03b4ea4d12ece392f12c, type: 2}
+  serializedVersion: 2
+  m_Radius: 0.117408216
+  m_Height: 0.071055606
+  m_Direction: 1
+  m_Center: {x: 0.0057715625, y: -0.0018349458, z: 0}
+--- !u!114 &1072551961865168220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6742710865999467948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c59cfe64c53135549b7992381a2e210b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cle
