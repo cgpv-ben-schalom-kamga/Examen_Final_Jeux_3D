@@ -43,6 +43,9 @@ public class EtatEtourdi : EtatJoueur
     {
         joueur.EstTouche = false;
         joueur.PeutBouger = false;
+        //Ligne generer par claude IA pour repousser mon joueur lorsque il entre en collision avec un obstacle
+        //afin d'eviter un boucle de l'état étourdi
+        joueur.GetComponent<Rigidbody>().AddForce(-joueur.transform.forward * 5f, ForceMode.Impulse);
     }
 
     /// <summary>
