@@ -10,6 +10,8 @@ public class GestionParcours : MonoBehaviour
     private int fragmentsRamasses;
     private int pointage; //TODO: interface HUD
 
+    public DonneesSection SectionActuelle { get => donneesSection; }
+
     /// <summary>
     /// Événement déclenché quand un fragment est ramassé
     /// </summary>
