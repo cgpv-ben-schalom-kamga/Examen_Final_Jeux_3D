@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Surface
   - Porte
+  - Piece
   layers:
   - Default
   - TransparentFX

@@ -18,6 +18,8 @@ public class Piece : MonoBehaviour
     /// </summary>
     private void Update()
     {
+        if(points.Length == 0) return;
+
         chrono += Time.deltaTime;
         if (chrono >= donnees.IntervalleDeplacement)
         {

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 187b62fac4b1bb0479b82aee226e5631, type: 3}
   m_Name: Section3_Montagne
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
-  nomSection: Montagne
+  nomSection: section3
   nombreFragment: 7
   tempsAlloue: 40

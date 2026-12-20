@@ -6,12 +6,24 @@ public class Cle : MonoBehaviour
     private MeshRenderer meshRenderer;
     private Collider collider;
 
+    /// <summary>
+    /// Lumiere de la cle
+    /// </summary>
+    private Light lumiere;
+
+    /// <summary>
+    /// Événement déclenché quand une clé est ramassée
+    /// </summary>
+    public event System.Action CleRamassee;
+
     private void Awake()
     {
         meshRenderer = GetComponent<MeshRenderer>();
         collider = GetComponent<Collider>();
+        lumiere = GetComponentInChildren<Light>();
         meshRenderer.enabled = false;
         collider.enabled = false;
+        lumiere.enabled = false;
     }
 
     /// <summary>
@@ -27,7 +39,8 @@ public class Cle : MonoBehaviour
     /// </summary>
     private void OnDestroy()
     {
-        GestionParcours.Instance.FragmentRamasse -= VerifierActivation;
+        if(GestionParcours.Instance!=null)
+            GestionParcours.Instance.FragmentRamasse -= VerifierActivation;
     }
 
     /// <summary>
@@ -37,8 +50,24 @@ public class Cle : MonoBehaviour
     {
         if (GestionParcours.Instance.TousFragmentsRamasses())
         {
-            gameObject.GetComponent<MeshRenderer>().enabled = true;
-            gameObject.GetComponent<Collider>().enabled = true;
+            meshRenderer.enabled = true;
+            collider.enabled = true;
+            lumiere.enabled = true;
+        }
+    }
+
+    /// <summary>
+    /// Lancer L'evenement CleRamassee lorsque 
+    /// le joueur entre en collision avec la clé
+    /// </summary>
+    /// <param name="other"></param>
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            CleRamassee?.Invoke();
+            GestionParcours.Instance.FragmentRamasse -= VerifierActivation;
+            gameObject.SetActive(false);
         }
     }
 }
