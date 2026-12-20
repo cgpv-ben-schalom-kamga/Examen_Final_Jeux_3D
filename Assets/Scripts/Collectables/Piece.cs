@@ -43,6 +43,7 @@ public class Piece : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             GestionParcours.Instance.RamasserFragment(donnees.Valeur);
+            other.GetComponent<AudioSource>().Play();
             gameObject.SetActive(false);
         }
     }
