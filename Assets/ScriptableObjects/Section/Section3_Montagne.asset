@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Section3_Montagne
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
   nomSection: section3
-  nombreFragment: 7
-  tempsAlloue: 40
+  nombreFragment: 3
+  tempsAlloue: 35

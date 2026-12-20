@@ -1,0 +1,29 @@
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+public class LigneArriver : MonoBehaviour
+{
+    [SerializeField, Tooltip("Les pieces requises pour completer le niveau")]
+    private GameObject[] piecesRequises;
+
+    /// <summary>
+    /// Termine le parcours de la zone 3 si 
+    /// toutes les pieces sont ramassées
+    /// </summary>
+    /// <param name="other"></param>
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            for (int i = 0; i < piecesRequises.Length; ++i)
+            {
+                //Suggestion de l'utilisation de activeSelf par claude IA pour verifier si il existe 
+                //une piece de la section qui n'est pas ramasser
+                if (piecesRequises[i].activeSelf)
+                    return;
+            }
+
+            Debug.Log("fin");
+        }
+    }
+}
