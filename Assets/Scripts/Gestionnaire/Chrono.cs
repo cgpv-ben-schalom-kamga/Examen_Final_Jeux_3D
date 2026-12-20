@@ -63,7 +63,7 @@ public class Chrono : MonoBehaviour
             TempsEcoule += Time.deltaTime;
             tempsTotal += Time.deltaTime;
             texteChronoTotal.text = tempsTotal.ToString("F1"); //un chiffre apres la virgule
-            texteChronoSection.text = TempsEcoule.ToString("F1"); //un chiffre apres la virgule
+            texteChronoSection.text = TempsEcoule.ToString("F1"); 
             if(TempsEcoule > tempsLimite)
                 texteChronoSection.color = Color.red;
         }

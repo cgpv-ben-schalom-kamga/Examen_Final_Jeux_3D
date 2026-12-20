@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PieceInvincibilite : MonoBehaviour
+public class boostInvincible : MonoBehaviour
 {
     /// <summary>
     /// Détecte la colision entre le joueur et le collectable
