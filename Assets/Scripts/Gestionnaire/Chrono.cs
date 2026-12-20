@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class Chrono : MonoBehaviour
 {
@@ -16,6 +17,14 @@ public class Chrono : MonoBehaviour
     /// Etat du chrono
     /// </summary>
     private bool actif;
+
+
+    /// <summary>
+    /// Textw pour afficher le chrono
+    /// Suggestion du type de la classe par claude IA
+    /// </summary>
+    [SerializeField, Tooltip("Champ texte pour le chrono")]
+    private TextMeshProUGUI texteChrono;
 
     public float TempsEcoule { get => tempsEcoule; private set => tempsEcoule = value; }
 
@@ -43,7 +52,12 @@ public class Chrono : MonoBehaviour
     void Update()
     {
         if (actif)
+        {
             TempsEcoule += Time.deltaTime;
+            texteChrono.text = TempsEcoule.ToString("F1"); //un chiffre apres la virgule
+            if(TempsEcoule > tempsLimite)
+                texteChrono.color = Color.red;
+        }
     }
 
     /// <summary>
@@ -55,6 +69,7 @@ public class Chrono : MonoBehaviour
         TempsEcoule = 0;
         tempsLimite = section.TempsAlloue;
         actif = true;
+        texteChrono.color = Color.white;
     }
 
  
