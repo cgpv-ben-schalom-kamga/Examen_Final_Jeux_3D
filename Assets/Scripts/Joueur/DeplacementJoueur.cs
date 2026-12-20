@@ -42,7 +42,9 @@ public class DeplacementJoueur : MonoBehaviour
 
     public bool PeutBouger { get => peutBouger; set => peutBouger = value; }
     public Renderer Apparence { get => apparence; set => apparence = value; }
-
+    
+    private bool invincibiliteRamasser = false;
+    public bool InvincibiliteRamasser { get => invincibiliteRamasser; set => invincibiliteRamasser = value; }
 
     /// <summary>
     /// 

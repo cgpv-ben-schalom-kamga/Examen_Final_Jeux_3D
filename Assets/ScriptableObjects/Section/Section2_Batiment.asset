@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Section2_Batiment
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
   nomSection: section2
-  nombreFragment: 10
-  tempsAlloue: 40
+  nombreFragment: 0
+  tempsAlloue: 30
