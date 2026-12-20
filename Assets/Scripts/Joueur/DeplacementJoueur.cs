@@ -158,7 +158,9 @@ public class DeplacementJoueur : MonoBehaviour
 
         if (sprintActif)
         {
-            rigidbody.AddForce(direction * vitesseCourse, ForceMode.Acceleration);
+            //Source: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
+            Vector3 nouvelleVitesse = direction * vitesseCourse;
+            rigidbody.linearVelocity = new Vector3(nouvelleVitesse.x, rigidbody.linearVelocity.y, nouvelleVitesse.z);
         }
         else
         {
