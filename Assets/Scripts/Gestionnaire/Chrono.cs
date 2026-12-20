@@ -18,13 +18,20 @@ public class Chrono : MonoBehaviour
     /// </summary>
     private bool actif;
 
+    private float tempsTotal;
+
 
     /// <summary>
-    /// Textw pour afficher le chrono
-    /// Suggestion du type de la classe par claude IA
+    /// Texte pour afficher le chrono de chaque section
     /// </summary>
-    [SerializeField, Tooltip("Champ texte pour le chrono")]
-    private TextMeshProUGUI texteChrono;
+    [SerializeField, Tooltip("Champ texte pour le chrono par section")]
+    private TextMeshProUGUI texteChronoSection;
+
+    /// <summary>
+    /// Texte pour afficher le chrono total du joueur
+    /// </summary>
+    [SerializeField, Tooltip("Champ texte pour le chrono total du joueur")]
+    private TextMeshProUGUI texteChronoTotal;
 
     public float TempsEcoule { get => tempsEcoule; private set => tempsEcoule = value; }
 
@@ -54,9 +61,11 @@ public class Chrono : MonoBehaviour
         if (actif)
         {
             TempsEcoule += Time.deltaTime;
-            texteChrono.text = TempsEcoule.ToString("F1"); //un chiffre apres la virgule
+            tempsTotal += Time.deltaTime;
+            texteChronoTotal.text = tempsTotal.ToString("F1"); //un chiffre apres la virgule
+            texteChronoSection.text = TempsEcoule.ToString("F1"); //un chiffre apres la virgule
             if(TempsEcoule > tempsLimite)
-                texteChrono.color = Color.red;
+                texteChronoSection.color = Color.red;
         }
     }
 
@@ -69,7 +78,7 @@ public class Chrono : MonoBehaviour
         TempsEcoule = 0;
         tempsLimite = section.TempsAlloue;
         actif = true;
-        texteChrono.color = Color.white;
+        texteChronoSection.color = Color.white;
     }
 
  
