@@ -19,12 +19,29 @@ public class DeplacementJoueur : MonoBehaviour
     [SerializeField, Tooltip("Position et orientation de la camera dans la scene")]
     private Transform camera;
 
+    [SerializeField, Tooltip("Apparence du joueur")]
+    private Renderer apparence;
+
     private Rigidbody rigidbody;
     private PlayerInput playerInput;
     private Vector2 deplacement;
     private bool sprintActif;
     private bool estAuSol= true;
 
+    private EtatJoueur etatActuel =  new EtatNormal();
+    private EtatJoueur etatPrecedent;
+
+    /// <summary>
+    /// Permet de savoir si le joueur a touché un obstacle
+    /// </summary>
+    private bool estTouche;
+
+    public bool EstTouche { get => estTouche; set => estTouche = value; }
+
+    private bool peutBouger = true;
+
+    public bool PeutBouger { get => peutBouger; set => peutBouger = value; }
+    public Renderer Apparence { get => apparence; set => apparence = value; }
 
 
     /// <summary>
@@ -73,12 +90,35 @@ public class DeplacementJoueur : MonoBehaviour
         actionSprint.canceled -= TerminerSprint;
     }
 
+    /// <summary>
+    /// Lier la machine a etat au joueur
+    /// Inspiré de : Ouellet, A. (2026). Machine à états. 420-5A4-VI Jeux 3D. https://cours-alexandre-ouellet.github.io/jeux-3d/programmer/machine-etats/
+    /// </summary>
+    private void Update()
+    {
+        if (etatActuel!= etatPrecedent)
+        {
+            etatActuel.OnEntrer(this);
+        }
+        EtatJoueur etatSuivant = etatActuel.OnExecuter(this);
+
+        if(etatSuivant!= etatActuel)
+        {
+            etatActuel.OnSortir(this);    
+        }
+        etatPrecedent = etatActuel;
+        etatActuel = etatSuivant;
+    }
 
     /// <summary>
     /// Appliquer le deplacement du joueur
     /// </summary>
     private void FixedUpdate()
     {
+        if (!peutBouger)
+        {
+            return;
+        }
         Deplacer();
     }
 
@@ -137,6 +177,9 @@ public class DeplacementJoueur : MonoBehaviour
     /// <param name="context"></param>
     private void DemanderSaut(InputAction.CallbackContext context)
     {
+        if (!peutBouger)
+            return;
+
         if(estAuSol)
             rigidbody.AddForce(Vector3.up * forceDeSaut, ForceMode.VelocityChange);
     }
@@ -150,6 +193,11 @@ public class DeplacementJoueur : MonoBehaviour
         if (collision.gameObject.CompareTag("Surface"))
         {
             estAuSol = true;
+        }
+
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            EstTouche = true;
         }
     }
 
