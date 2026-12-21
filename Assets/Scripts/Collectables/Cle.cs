@@ -5,11 +5,18 @@ using UnityEngine;
 /// </summary>
 public class Cle : MonoBehaviour
 {
+    /// <summary>
+    /// Rendu visuel de la clé
+    /// </summary>
     private MeshRenderer meshRenderer;
+
+    /// <summary>
+    /// Collider qui détecte le ramassage de la clé
+    /// </summary>
     private Collider colliderCle;
 
     /// <summary>
-    /// Lumiere de la cle
+    /// Lumière de la clé
     /// </summary>
     private Light lumiere;
 
@@ -18,6 +25,9 @@ public class Cle : MonoBehaviour
     /// </summary>
     public event System.Action CleRamassee;
 
+    /// <summary>
+    /// Récupère les composants et cache la clé au départ
+    /// </summary>
     private void Awake()
     {
         meshRenderer = GetComponent<MeshRenderer>();
@@ -29,7 +39,7 @@ public class Cle : MonoBehaviour
     }
 
     /// <summary>
-    /// on s'abonne à l'évènement FragmentRamasse
+    /// S'abonne à l'événement FragmentRamasse
     /// </summary>
     private void Start()
     {
@@ -37,7 +47,7 @@ public class Cle : MonoBehaviour
     }
 
     /// <summary>
-    /// on se désabonne de l'événement
+    /// Se désabonne de l'événement FragmentRamasse
     /// </summary>
     private void OnDestroy()
     {
@@ -59,10 +69,10 @@ public class Cle : MonoBehaviour
     }
 
     /// <summary>
-    /// Lancer L'evenement CleRamassee lorsque 
+    /// Lance l'événement CleRamassee lorsque
     /// le joueur entre en collision avec la clé
     /// </summary>
-    /// <param name="other"></param>
+    /// <param name="other">Le collider qui entre en contact avec la clé</param>
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))

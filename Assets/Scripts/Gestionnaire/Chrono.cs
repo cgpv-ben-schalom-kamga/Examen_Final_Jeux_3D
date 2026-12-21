@@ -1,12 +1,18 @@
 using UnityEngine;
 using TMPro;
 
+/// <summary>
+/// Chronomètre de la section et du temps total, qui termine la partie quand le temps maximal est dépassé
+/// </summary>
 public class Chrono : MonoBehaviour
 {
-    [SerializeField, Tooltip("Temps maximal pour completer le jeu")]
+    /// <summary>
+    /// Temps maximal pour compléter le jeu, en secondes
+    /// </summary>
+    [SerializeField, Tooltip("Temps maximal pour compléter le jeu")]
     private float tempsMaximum;
     /// <summary>
-    /// Temps ecouler durant le jeu
+    /// Temps écoulé dans la section en cours
     /// </summary>
     private float tempsEcoule;
 
@@ -16,10 +22,13 @@ public class Chrono : MonoBehaviour
     private float tempsLimite;
 
     /// <summary>
-    /// Etat du chrono
+    /// État du chrono (actif ou arrêté)
     /// </summary>
     private bool actif;
 
+    /// <summary>
+    /// Temps total écoulé depuis le début de la partie
+    /// </summary>
     private float tempsTotal;
 
 
@@ -37,17 +46,20 @@ public class Chrono : MonoBehaviour
 
     public float TempsEcoule { get => tempsEcoule; private set => tempsEcoule = value; }
 
+    /// <summary>
+    /// S'abonne à l'événement SectionCommencee et démarre le chrono de la section 1
+    /// </summary>
     void Start()
     {
-        //Redemarre le chrono a chaque nouvel section
+        //Redémarre le chrono à chaque nouvelle section
         GestionParcours.Instance.SectionCommencee += DemarrerChrono;
 
-        //lance le chrononpour la section 1
+        //Lance le chrono pour la section 1
         DemarrerChrono(GestionParcours.Instance.SectionActuelle);
     }
 
     /// <summary>
-    /// on se désabonne de l'événement
+    /// Se désabonne de l'événement SectionCommencee
     /// </summary>
     private void OnDestroy()
     {
@@ -56,7 +68,7 @@ public class Chrono : MonoBehaviour
     }
 
     /// <summary>
-    /// Augmente le temps
+    /// Augmente le temps, met à jour l'affichage et termine la partie si le temps maximal est dépassé
     /// Source pour les balises dans le texte: Unity Technologies. (s. d.). Rich text. TextMesh Pro 4.0. https://docs.unity3d.com/Packages/com.unity.textmeshpro@4.0/manual/RichText.html
     /// </summary>
     void Update()
@@ -72,7 +84,7 @@ public class Chrono : MonoBehaviour
                 GestionParcours.Instance.TerminerPartie("Temps écoulé.");
             }
 
-            texteChronoTotal.text ="<B>Temps total : </B>"+ tempsTotal.ToString("F1")+ " s"; //un chiffre apres la virgule
+            texteChronoTotal.text ="<B>Temps total : </B>"+ tempsTotal.ToString("F1")+ " s"; //un chiffre après la virgule
             texteChronoSection.text = "<B>Temps section : </B>" + TempsEcoule.ToString("F1")+ " s"; 
             if(TempsEcoule > tempsLimite)
                 texteChronoSection.color = Color.red;
@@ -80,7 +92,7 @@ public class Chrono : MonoBehaviour
     }
 
     /// <summary>
-    /// Demarrer le chrono de la section actuelle
+    /// Démarre le chrono de la section actuelle
     /// </summary>
     /// <param name="section">La section ayant le chrono</param>
     private void DemarrerChrono(DonneesSection section)

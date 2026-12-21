@@ -2,12 +2,15 @@ using System;
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Affiche le nom de la section, l'objectif et le nombre de pièces ramassées
+/// </summary>
 public class CompteurPieces : MonoBehaviour
 {
     /// <summary>
-    /// Texte pour afficher le chrono de chaque section
+    /// Texte pour afficher le nom de la section et le nombre de pièces ramassées
     /// </summary>
-    [SerializeField, Tooltip("Champ texte pour le nombre de piece")]
+    [SerializeField, Tooltip("Champ texte pour le nombre de pièces")]
     private TextMeshProUGUI texteCompteur;
 
     /// <summary>
@@ -16,11 +19,20 @@ public class CompteurPieces : MonoBehaviour
     [SerializeField, Tooltip("Champ texte pour l'objectif de la section")]
     private TextMeshProUGUI texteObjectif;
 
+    /// <summary>
+    /// Nom de la section en cours
+    /// </summary>
     private string nomSection;
+
+    /// <summary>
+    /// Nombre de pièces à ramasser dans la section en cours
+    /// </summary>
     private int nombreDeFragmentDeLaSection;
 
 
-  
+    /// <summary>
+    /// S'abonne aux événements FragmentRamasse et SectionCommencee et affiche la première section
+    /// </summary>
     void Start()
     {
         GestionParcours.Instance.FragmentRamasse += MettreAJourCompteur;
@@ -29,7 +41,7 @@ public class CompteurPieces : MonoBehaviour
     }
 
     /// <summary>
-    /// Change le nom de la section
+    /// Met à jour le nom de la section, le compteur de pièces et l'objectif
     /// Source pour les balises dans le texte: Unity Technologies. (s. d.). Rich text. TextMesh Pro 4.0. https://docs.unity3d.com/Packages/com.unity.textmeshpro@4.0/manual/RichText.html
     /// </summary>
     /// <param name="section">Section en cours</param>
@@ -42,7 +54,7 @@ public class CompteurPieces : MonoBehaviour
     }
 
     /// <summary>
-    /// on se désabonne de l'événement
+    /// Se désabonne des événements FragmentRamasse et SectionCommencee
     /// </summary>
     private void OnDestroy()
     {
@@ -54,7 +66,7 @@ public class CompteurPieces : MonoBehaviour
     }
 
     /// <summary>
-    /// Mettre a jour le compteur de nombre de pieces ramasser
+    /// Met à jour le compteur de pièces ramassées
     /// </summary>
     /// <param name="fragmentsRamasses">Le nombre de pieces ramasser par le joueur</param>
     private void MettreAJourCompteur(int fragmentsRamasses)

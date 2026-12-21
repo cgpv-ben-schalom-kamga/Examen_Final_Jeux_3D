@@ -1,34 +1,81 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Déplacement, saut et sprint du joueur avec le New Input System, et gestion de sa machine à états
+/// </summary>
 public class DeplacementJoueur : MonoBehaviour
 {
 
-    [SerializeField, Tooltip("Vitesse de deplacement normal du joueur")]
+    /// <summary>
+    /// Vitesse de déplacement normale du joueur
+    /// </summary>
+    [SerializeField, Tooltip("Vitesse de déplacement normale du joueur")]
     private float vitesseDeplacement = 2f;
 
+    /// <summary>
+    /// Vitesse de course du joueur
+    /// </summary>
     [SerializeField, Tooltip("Vitesse de course du joueur")]
     private float vitesseCourse = 8f;
 
-    [SerializeField, Tooltip("Force standard du saut du  joueur")]
+    /// <summary>
+    /// Force du saut du joueur
+    /// </summary>
+    [SerializeField, Tooltip("Force standard du saut du joueur")]
     private float forceDeSaut = 3f;
 
+    /// <summary>
+    /// Vitesse de rotation du joueur vers sa direction de déplacement
+    /// </summary>
     [SerializeField, Tooltip("Vitesse de rotation du joueur")]
     private float vitesseRotation = 2f;
 
-    [SerializeField, Tooltip("Position et orientation de la camera dans la scene")]
+    /// <summary>
+    /// Caméra qui sert de référence pour la direction du déplacement
+    /// </summary>
+    [SerializeField, Tooltip("Position et orientation de la caméra dans la scène")]
     private Transform camera;
 
+    /// <summary>
+    /// Rendu du joueur, utilisé pour le faire clignoter quand il est étourdi
+    /// </summary>
     [SerializeField, Tooltip("Apparence du joueur")]
     private Renderer apparence;
 
+    /// <summary>
+    /// Rigidbody du joueur
+    /// </summary>
     private Rigidbody rigidbody;
+
+    /// <summary>
+    /// Composant qui reçoit les contrôles du joueur
+    /// </summary>
     private PlayerInput playerInput;
+
+    /// <summary>
+    /// Direction de déplacement lue dans les contrôles
+    /// </summary>
     private Vector2 deplacement;
+
+    /// <summary>
+    /// Indique si le joueur est en train de sprinter
+    /// </summary>
     private bool sprintActif;
+
+    /// <summary>
+    /// Indique si le joueur touche une surface et peut sauter
+    /// </summary>
     private bool estAuSol= true;
 
+    /// <summary>
+    /// État actuel du joueur dans la machine à états
+    /// </summary>
     private EtatJoueur etatActuel =  new EtatNormal();
+
+    /// <summary>
+    /// État du joueur à la frame précédente
+    /// </summary>
     private EtatJoueur etatPrecedent;
 
     /// <summary>
@@ -38,15 +85,24 @@ public class DeplacementJoueur : MonoBehaviour
 
     public bool EstTouche { get => estTouche; set => estTouche = value; }
 
+    /// <summary>
+    /// Indique si le joueur a le droit de bouger
+    /// </summary>
     private bool peutBouger = true;
 
     public bool PeutBouger { get => peutBouger; set => peutBouger = value; }
     public Renderer Apparence { get => apparence; set => apparence = value; }
-    
+
+    /// <summary>
+    /// Indique si le joueur vient de ramasser le booster d'invincibilité
+    /// </summary>
     private bool invincibiliteRamasser = false;
     public bool InvincibiliteRamassee { get => invincibiliteRamasser; set => invincibiliteRamasser = value; }
 
 
+    /// <summary>
+    /// Récupère le Rigidbody et le PlayerInput du joueur
+    /// </summary>
     private void Awake()
     {
         rigidbody = GetComponent<Rigidbody>();
@@ -54,7 +110,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Abonne aux controles du joueur
+    /// S'abonne aux contrôles du joueur
     /// </summary>
     private void Start()
     {
@@ -70,6 +126,9 @@ public class DeplacementJoueur : MonoBehaviour
         actionSprint.canceled += TerminerSprint;
     }
 
+    /// <summary>
+    /// Se désabonne des contrôles du joueur
+    /// </summary>
     private void OnDestroy()
     {
         if (playerInput == null) { return; }
@@ -87,7 +146,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Lier la machine a etat au joueur
+    /// Exécute la machine à états du joueur à chaque frame
     /// Inspiré de : Ouellet, A. (2026). Machine à états. 420-5A4-VI Jeux 3D. https://cours-alexandre-ouellet.github.io/jeux-3d/programmer/machine-etats/
     /// </summary>
     private void Update()
@@ -107,7 +166,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Appliquer le deplacement du joueur
+    /// Applique le déplacement du joueur s'il peut bouger
     /// </summary>
     private void FixedUpdate()
     {
@@ -119,7 +178,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Commencer le deplacement du joueur
+    /// Commence le déplacement du joueur
     /// </summary>
     /// <param name="context">Information du callback de l'action</param>
     private void CommencerDeplacement(InputAction.CallbackContext context)
@@ -128,7 +187,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Terminer le deplacement du joueur
+    /// Termine le déplacement du joueur
     /// </summary>
     /// <param name="context">Information du callback de l'action</param>
     private void TerminerDeplacement(InputAction.CallbackContext context)
@@ -137,7 +196,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Gerer le deplacement du joueur en fonction de l'input du joueur
+    /// Gère le déplacement et la rotation du joueur selon ses contrôles et la caméra
     /// </summary>
     private void Deplacer()
     {
@@ -154,13 +213,13 @@ public class DeplacementJoueur : MonoBehaviour
 
         if (sprintActif)
         {
-            //Source: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
+            //Source : https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
             Vector3 nouvelleVitesse = direction * vitesseCourse;
             rigidbody.linearVelocity = new Vector3(nouvelleVitesse.x, rigidbody.linearVelocity.y, nouvelleVitesse.z);
         }
         else
         {
-            //Source: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
+            //Source : https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
             Vector3 nouvelleVitesse = direction * vitesseDeplacement;
             rigidbody.linearVelocity = new Vector3(nouvelleVitesse.x, rigidbody.linearVelocity.y, nouvelleVitesse.z);
         }
@@ -170,9 +229,9 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Gestion du saut du joueur
+    /// Fait sauter le joueur s'il est au sol et peut bouger
     /// </summary>
-    /// <param name="context"></param>
+    /// <param name="context">Information du callback de l'action</param>
     private void DemanderSaut(InputAction.CallbackContext context)
     {
         if (!peutBouger)
@@ -183,10 +242,10 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Gestion de l'etat du joueur en fonction de l'élément
-    /// avec le quel il est en collision
+    /// Met à jour l'état du joueur selon l'élément
+    /// avec lequel il entre en collision
     /// </summary>
-    /// <param name="collision"></param>
+    /// <param name="collision">Information sur la collision avec l'élément touché</param>
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Surface"))
@@ -201,9 +260,9 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Dction d'une fin de collision entre le joueur et la surface
+    /// Détecte la fin du contact entre le joueur et une surface
     /// </summary>
-    /// <param name="collision"></param>
+    /// <param name="collision">Information sur la collision qui se termine</param>
     private void OnCollisionExit(Collision collision)
     {
         if (collision.gameObject.CompareTag("Surface"))
@@ -213,18 +272,18 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Commencer le sprint du joueur
+    /// Commence le sprint du joueur
     /// </summary>
-    /// <param name="context"></param>
+    /// <param name="context">Information du callback de l'action</param>
     private void CommencerSprint(InputAction.CallbackContext context)
     {
         sprintActif = true;
     }
 
     /// <summary>
-    /// Arreter le sprint du joueur
+    /// Arrête le sprint du joueur
     /// </summary>
-    /// <param name="context"></param>
+    /// <param name="context">Information du callback de l'action</param>
     private void TerminerSprint(InputAction.CallbackContext context)
     {
         sprintActif = false;

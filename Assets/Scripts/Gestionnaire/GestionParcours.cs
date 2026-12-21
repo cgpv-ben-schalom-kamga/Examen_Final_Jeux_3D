@@ -2,28 +2,56 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Gestionnaire du parcours : sections, pièces ramassées, décompte de départ et fin de partie
+/// </summary>
 public class GestionParcours : MonoBehaviour
 {
     public static GestionParcours Instance { get; private set; }
 
+    /// <summary>
+    /// Données de la section en cours
+    /// </summary>
     [SerializeField, Tooltip("Données sur la section courante")]
     private DonneesSection donneesSection;
 
-    [SerializeField, Tooltip("Texte afficher sur l'ecran de fin")]
+    /// <summary>
+    /// Texte affiché sur l'écran de fin
+    /// </summary>
+    [SerializeField, Tooltip("Texte affiché sur l'écran de fin")]
     private TextMeshProUGUI texteEcranFin;
 
-    [SerializeField, Tooltip("Décompte avant le debut du jeu")]
+    /// <summary>
+    /// Texte du décompte avant le début du jeu
+    /// </summary>
+    [SerializeField, Tooltip("Décompte avant le début du jeu")]
     private TextMeshProUGUI texteCompteurDepart;
 
+    /// <summary>
+    /// Écran affiché à la fin de la partie
+    /// </summary>
     [SerializeField, Tooltip("Écran de fin de partie")]
     private GameObject ecranDeFin;
 
+    /// <summary>
+    /// Le joueur, bloqué pendant le décompte et à la fin de la partie
+    /// </summary>
     [SerializeField, Tooltip("Le joueur")]
     private DeplacementJoueur joueur;
 
+    /// <summary>
+    /// Chrono de la partie
+    /// </summary>
     private Chrono chrono;
 
+    /// <summary>
+    /// Nombre de pièces ramassées dans la section en cours
+    /// </summary>
     private int fragmentsRamasses;
+
+    /// <summary>
+    /// Pointage total du joueur
+    /// </summary>
     private int pointage;
 
     public DonneesSection SectionActuelle { get => donneesSection; }
@@ -38,14 +66,18 @@ public class GestionParcours : MonoBehaviour
     /// </summary>
     public event System.Action<DonneesSection> SectionCommencee;
 
-   
+    /// <summary>
+    /// Initialise l'instance unique et récupère le chrono
+    /// </summary>
     private void Awake()
     {
         Instance = this;
         chrono = GetComponent<Chrono>();    
     }
 
-  
+    /// <summary>
+    /// Lance le décompte avant le début du jeu
+    /// </summary>
     private void Start()
     {
         StartCoroutine(DecompteAvantDebut());
@@ -71,7 +103,7 @@ public class GestionParcours : MonoBehaviour
 
 
     /// <summary>
-    /// Demarre une nouvelle secrtion et previent les abonnées
+    /// Démarre une nouvelle section et prévient les abonnés
     /// </summary>
     /// <param name="section">Données de la section qui commence</param>
     public void CommencerSection(DonneesSection section)
@@ -94,9 +126,9 @@ public class GestionParcours : MonoBehaviour
     }
 
     /// <summary>
-    /// Decompte de 3 avant le debut du jeu
+    /// Décompte de 3 secondes avant le début du jeu, puis débloque le joueur et le chrono
     /// </summary>
-    /// <returns></returns>
+    /// <returns>L'énumérateur utilisé par la coroutine</returns>
     private IEnumerator DecompteAvantDebut()
     {
         joueur.PeutBouger = false;
@@ -110,7 +142,7 @@ public class GestionParcours : MonoBehaviour
         joueur.PeutBouger = true;
         chrono.enabled = true;
         yield return new WaitForSeconds(1);
-        //desactiver le champ: suggestion de Claude IA
+        //Désactiver le champ : suggestion de Claude IA
         texteCompteurDepart.gameObject.SetActive(false);
     }
 }

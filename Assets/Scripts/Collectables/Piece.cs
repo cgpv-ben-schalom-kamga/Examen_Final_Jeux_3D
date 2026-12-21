@@ -1,15 +1,30 @@
 using UnityEngine;
 
-
+/// <summary>
+/// Pièce à ramasser qui peut changer de position à intervalle régulier
+/// </summary>
 public class Piece : MonoBehaviour
 {
+    /// <summary>
+    /// Données de configuration de la pièce (valeur et intervalle de déplacement)
+    /// </summary>
     [SerializeField, Tooltip("Données du collectable")]
     private DonneesCollectable donnees;
 
+    /// <summary>
+    /// Positions possibles de la pièce dans la scène
+    /// </summary>
     [SerializeField, Tooltip("Positions possibles dans la scène")]
     private Transform[] points;
 
+    /// <summary>
+    /// Temps écoulé depuis le dernier déplacement de la pièce
+    /// </summary>
     private float chrono;
+
+    /// <summary>
+    /// Index de la position actuelle de la pièce
+    /// </summary>
     private int indexActuel;
 
     /// <summary>
