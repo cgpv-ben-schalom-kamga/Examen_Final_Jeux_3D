@@ -36,7 +36,7 @@ public class Piece : MonoBehaviour
     }
 
     /// <summary>
-    /// Détecte la colision entre le joueur et le collectable
+    /// Détecte la collision entre le joueur et le collectable
     /// </summary>
     private void OnTriggerEnter(Collider other)
     {

@@ -86,7 +86,7 @@ public class GestionParcours : MonoBehaviour
     }
 
     /// <summary>
-    /// Affiche l'écran de fin et bloque
+    /// Affiche l'écran de fin et bloque le joueur
     /// </summary>
     /// <param name="message">Le message à afficher</param>
     public void TerminerPartie(string message)
@@ -94,7 +94,7 @@ public class GestionParcours : MonoBehaviour
         ecranDeFin.SetActive(true);
         joueur.PeutBouger = false;
         chrono.enabled = false;
-        texteEcranFin.text = message;
+        texteEcranFin.text = message + "\nPointage : " + pointage;
     }
 
     /// <summary>

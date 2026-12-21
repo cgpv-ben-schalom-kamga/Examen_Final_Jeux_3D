@@ -25,7 +25,7 @@ public class LigneArriver : MonoBehaviour
                     return;
             }
 
-            GestionParcours.Instance.TerminerPartie("Bravo parcours terminé");
+            GestionParcours.Instance.TerminerPartie("Bravo, parcours terminé");
         }
     }
 

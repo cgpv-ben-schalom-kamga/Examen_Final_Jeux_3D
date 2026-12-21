@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Section 1
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
   nomSection: Section 1
-  objectifSection: "Collecter toutes les pieces afin de faire appara\xEEtre la cl\xE9
-    qui ouvre la porte donnant acc\xE8s au portail de t\xE9l\xE9portation vers la
-    section 2"
+  objectifSection: "Collecter toutes les pi\xE8ces afin de faire appara\xEEtre la
+    cl\xE9 qui ouvre la porte donnant acc\xE8s au portail de t\xE9l\xE9portation
+    vers la section 2"
   nombreFragment: 8
   tempsAlloue: 40

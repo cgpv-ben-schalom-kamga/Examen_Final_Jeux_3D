@@ -36,7 +36,7 @@ public class CompteurPieces : MonoBehaviour
     {
         nomSection = section.NomSection;
         texteCompteur.text = nomSection + " - Pièces : 0";
-        texteObjectif.text = "<B><U>Objecif de la section :</U></B> " + section.ObjectifSection;
+        texteObjectif.text = "<B><U>Objectif de la section :</U></B> " + section.ObjectifSection;
     }
 
     /// <summary>
