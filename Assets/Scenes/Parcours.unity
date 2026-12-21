@@ -21712,6 +21712,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2457584255260509434, guid: 8fdbfa5751a178e449db6f8bd04e6304, type: 3}
+      propertyPath: cameraJoueur
+      value: 
+      objectReference: {fileID: 1074121806}
+    - target: {fileID: 2457584255260509434, guid: 8fdbfa5751a178e449db6f8bd04e6304, type: 3}
       propertyPath: vitesseCourse
       value: 9
       objectReference: {fileID: 0}
