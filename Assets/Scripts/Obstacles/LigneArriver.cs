@@ -43,6 +43,5 @@ public class LigneArriver : MonoBehaviour
         //Inspiré de : https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/scenemanagement/scenemanager/loadscene
         // https://docs.unity3d.com/6000.1/Documentation/ScriptReference/SceneManagement.Scene-name.html
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        Debug.Log("test");
     }
 }

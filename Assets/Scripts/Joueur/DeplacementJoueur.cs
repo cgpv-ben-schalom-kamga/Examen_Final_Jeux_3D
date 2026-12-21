@@ -35,7 +35,7 @@ public class DeplacementJoueur : MonoBehaviour
     /// Caméra qui sert de référence pour la direction du déplacement
     /// </summary>
     [SerializeField, Tooltip("Position et orientation de la caméra dans la scène")]
-    private Transform camera;
+    private Transform cameraJoueur;
 
     /// <summary>
     /// Rendu du joueur, utilisé pour le faire clignoter quand il est étourdi
@@ -46,7 +46,7 @@ public class DeplacementJoueur : MonoBehaviour
     /// <summary>
     /// Rigidbody du joueur
     /// </summary>
-    private Rigidbody rigidbody;
+    private Rigidbody corpsRigide;
 
     /// <summary>
     /// Composant qui reçoit les contrôles du joueur
@@ -105,7 +105,7 @@ public class DeplacementJoueur : MonoBehaviour
     /// </summary>
     private void Awake()
     {
-        rigidbody = GetComponent<Rigidbody>();
+        corpsRigide = GetComponent<Rigidbody>();
         playerInput = GetComponent<PlayerInput>();
     }
 
@@ -200,10 +200,10 @@ public class DeplacementJoueur : MonoBehaviour
     /// </summary>
     private void Deplacer()
     {
-        Vector3 devantCamera = camera.forward;
+        Vector3 devantCamera = cameraJoueur.forward;
         devantCamera.y = 0;
         devantCamera = devantCamera.normalized;
-        Vector3 droiteCamera = camera.right;
+        Vector3 droiteCamera = cameraJoueur.right;
         droiteCamera.y = 0;
         droiteCamera = droiteCamera.normalized;
 
@@ -215,13 +215,13 @@ public class DeplacementJoueur : MonoBehaviour
         {
             //Source : https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
             Vector3 nouvelleVitesse = direction * vitesseCourse;
-            rigidbody.linearVelocity = new Vector3(nouvelleVitesse.x, rigidbody.linearVelocity.y, nouvelleVitesse.z);
+            corpsRigide.linearVelocity = new Vector3(nouvelleVitesse.x, corpsRigide.linearVelocity.y, nouvelleVitesse.z);
         }
         else
         {
             //Source : https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/rigidbody/linearvelocity
             Vector3 nouvelleVitesse = direction * vitesseDeplacement;
-            rigidbody.linearVelocity = new Vector3(nouvelleVitesse.x, rigidbody.linearVelocity.y, nouvelleVitesse.z);
+            corpsRigide.linearVelocity = new Vector3(nouvelleVitesse.x, corpsRigide.linearVelocity.y, nouvelleVitesse.z);
         }
 
         Quaternion rotationCible = Quaternion.LookRotation(direction);
@@ -238,7 +238,7 @@ public class DeplacementJoueur : MonoBehaviour
             return;
 
         if(estAuSol)
-            rigidbody.AddForce(Vector3.up * forceDeSaut, ForceMode.VelocityChange);
+            corpsRigide.AddForce(Vector3.up * forceDeSaut, ForceMode.VelocityChange);
     }
 
     /// <summary>
