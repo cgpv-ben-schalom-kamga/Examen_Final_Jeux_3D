@@ -15,5 +15,5 @@ MonoBehaviour:
   nomSection: Section 3
   objectifSection: "Ramasser toutes les pi\xE8ces mobiles, puis franchir la ligne
     d'arriv\xE9e pour terminer la partie."
-  nombreFragment: 3
-  tempsAlloue: 35
+  nombreFragment: 4
+  tempsAlloue: 40

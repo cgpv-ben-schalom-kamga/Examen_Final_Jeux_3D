@@ -80,7 +80,7 @@ public class Chrono : MonoBehaviour
     }
 
     /// <summary>
-    /// Demarrer le chrono
+    /// Demarrer le chrono de la section actuelle
     /// </summary>
     /// <param name="section">La section ayant le chrono</param>
     private void DemarrerChrono(DonneesSection section)

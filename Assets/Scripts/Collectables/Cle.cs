@@ -1,10 +1,12 @@
 using UnityEngine;
 
-
+/// <summary>
+/// Clé qui apparaît quand toutes les pièces de la section 1 sont ramassées
+/// </summary>
 public class Cle : MonoBehaviour
 {
     private MeshRenderer meshRenderer;
-    private Collider collider;
+    private Collider colliderCle;
 
     /// <summary>
     /// Lumiere de la cle
@@ -19,10 +21,10 @@ public class Cle : MonoBehaviour
     private void Awake()
     {
         meshRenderer = GetComponent<MeshRenderer>();
-        collider = GetComponent<Collider>();
+        colliderCle = GetComponent<Collider>();
         lumiere = GetComponentInChildren<Light>();
         meshRenderer.enabled = false;
-        collider.enabled = false;
+        colliderCle.enabled = false;
         lumiere.enabled = false;
     }
 
@@ -51,7 +53,7 @@ public class Cle : MonoBehaviour
         if (GestionParcours.Instance.TousFragmentsRamasses())
         {
             meshRenderer.enabled = true;
-            collider.enabled = true;
+            colliderCle.enabled = true;
             lumiere.enabled = true;
         }
     }

@@ -9,7 +9,7 @@ public class Teleporteur : MonoBehaviour
     private DonneesSection sectionSuivante;
 
     /// <summary>
-    /// Deplacer le joueur dans la section 2
+    /// Deplacer le joueur wntre les sections 
     /// </summary>
     /// <param name="other"></param>
     private void OnTriggerEnter(Collider other)

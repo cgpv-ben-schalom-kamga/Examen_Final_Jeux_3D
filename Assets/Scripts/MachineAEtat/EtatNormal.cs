@@ -16,9 +16,9 @@ public class EtatNormal: EtatJoueur
         if (joueur.EstTouche)
             return new EtatEtourdi();
 
-        if(joueur.InvincibiliteRamasser)
+        if(joueur.InvincibiliteRamassee)
         {
-            joueur.InvincibiliteRamasser = false;
+            joueur.InvincibiliteRamassee = false;
             return new EtatInvincible();
         }
 

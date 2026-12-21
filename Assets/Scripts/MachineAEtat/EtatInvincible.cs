@@ -32,7 +32,7 @@ public class EtatInvincible: EtatJoueur
     
 
     /// <summary>
-    /// le joueur devient invincible pendant 3 secondes
+    /// le joueur devient invincible pendant  3 secondes
     /// </summary>
     /// <returns></returns>
     private IEnumerator AttendreFin()

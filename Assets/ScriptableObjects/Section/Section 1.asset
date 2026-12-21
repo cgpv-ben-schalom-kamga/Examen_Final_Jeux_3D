@@ -16,5 +16,5 @@ MonoBehaviour:
   objectifSection: "Collecter toutes les pi\xE8ces afin de faire appara\xEEtre la
     cl\xE9 qui ouvre la porte donnant acc\xE8s au portail de t\xE9l\xE9portation
     vers la section 2"
-  nombreFragment: 8
+  nombreFragment: 11
   tempsAlloue: 40

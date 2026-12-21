@@ -1,16 +1,20 @@
 using UnityEngine;
 
-public class boostInvincible : MonoBehaviour
+/// <summary>
+/// Booster qui rend le joueur invincible quand il le ramasse
+/// </summary>
+public class BoostInvincible : MonoBehaviour
 {
     /// <summary>
-    /// Détecte la colision entre le joueur et le collectable
+    /// Détecte la collision entre le joueur et le booster d'invincibilité
     /// </summary>
+    /// <param name="other"> Le collider qui entre dans le booster</param>
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             DeplacementJoueur joueur = other.GetComponent<DeplacementJoueur>();
-            joueur.InvincibiliteRamasser = true;
+            joueur.InvincibiliteRamassee = true;
             gameObject.SetActive(false);
         }
     }

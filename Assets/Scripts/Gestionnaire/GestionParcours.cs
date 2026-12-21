@@ -38,18 +38,14 @@ public class GestionParcours : MonoBehaviour
     /// </summary>
     public event System.Action<DonneesSection> SectionCommencee;
 
-    /// <summary>
-    /// 
-    /// </summary>
+   
     private void Awake()
     {
         Instance = this;
         chrono = GetComponent<Chrono>();    
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
+  
     private void Start()
     {
         StartCoroutine(DecompteAvantDebut());

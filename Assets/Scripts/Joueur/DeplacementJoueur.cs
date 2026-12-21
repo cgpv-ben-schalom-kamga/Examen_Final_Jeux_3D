@@ -44,11 +44,9 @@ public class DeplacementJoueur : MonoBehaviour
     public Renderer Apparence { get => apparence; set => apparence = value; }
     
     private bool invincibiliteRamasser = false;
-    public bool InvincibiliteRamasser { get => invincibiliteRamasser; set => invincibiliteRamasser = value; }
+    public bool InvincibiliteRamassee { get => invincibiliteRamasser; set => invincibiliteRamasser = value; }
 
-    /// <summary>
-    /// 
-    /// </summary>
+
     private void Awake()
     {
         rigidbody = GetComponent<Rigidbody>();
@@ -72,10 +70,6 @@ public class DeplacementJoueur : MonoBehaviour
         actionSprint.canceled += TerminerSprint;
     }
 
-
-    /// <summary>
-    /// 
-    /// </summary>
     private void OnDestroy()
     {
         if (playerInput == null) { return; }
@@ -176,7 +170,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Gestion du saut du joueur
     /// </summary>
     /// <param name="context"></param>
     private void DemanderSaut(InputAction.CallbackContext context)
@@ -189,7 +183,8 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Gestion de l'etat du joueur en fonction de l'élément
+    /// avec le quel il est en collision
     /// </summary>
     /// <param name="collision"></param>
     private void OnCollisionEnter(Collision collision)
@@ -206,7 +201,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Dction d'une fin de collision entre le joueur et la surface
     /// </summary>
     /// <param name="collision"></param>
     private void OnCollisionExit(Collision collision)
@@ -218,7 +213,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Commencer le sprint du joueur
     /// </summary>
     /// <param name="context"></param>
     private void CommencerSprint(InputAction.CallbackContext context)
@@ -227,7 +222,7 @@ public class DeplacementJoueur : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Arreter le sprint du joueur
     /// </summary>
     /// <param name="context"></param>
     private void TerminerSprint(InputAction.CallbackContext context)

@@ -17,9 +17,10 @@ public class CompteurPieces : MonoBehaviour
     private TextMeshProUGUI texteObjectif;
 
     private string nomSection;
+    private int nombreDeFragmentDeLaSection;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+  
     void Start()
     {
         GestionParcours.Instance.FragmentRamasse += MettreAJourCompteur;
@@ -35,6 +36,7 @@ public class CompteurPieces : MonoBehaviour
     private void ChangeSection(DonneesSection section)
     {
         nomSection = section.NomSection;
+        nombreDeFragmentDeLaSection = section.NombreFragment;
         texteCompteur.text = nomSection + " - Pièces : 0";
         texteObjectif.text = "<B><U>Objectif de la section :</U></B> " + section.ObjectifSection;
     }
@@ -52,12 +54,12 @@ public class CompteurPieces : MonoBehaviour
     }
 
     /// <summary>
-    /// Mettre a jour le compteur de nomre de pieces ramasser
+    /// Mettre a jour le compteur de nombre de pieces ramasser
     /// </summary>
     /// <param name="fragmentsRamasses">Le nombre de pieces ramasser par le joueur</param>
     private void MettreAJourCompteur(int fragmentsRamasses)
     {
-        texteCompteur.text = nomSection + " - Pièces : " + fragmentsRamasses;
+        texteCompteur.text = nomSection + " - Pièces : " + fragmentsRamasses + " / " + nombreDeFragmentDeLaSection ;
     }
     
 }
