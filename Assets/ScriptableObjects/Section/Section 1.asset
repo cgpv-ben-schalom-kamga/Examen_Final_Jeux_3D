@@ -10,8 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 187b62fac4b1bb0479b82aee226e5631, type: 3}
-  m_Name: Section1_Parc
+  m_Name: Section 1
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
-  nomSection: section1
+  nomSection: Section 1
+  objectifSection: "Collecter toutes les pieces afin de faire appara\xEEtre la cl\xE9
+    qui ouvre la porte donnant acc\xE8s au portail de t\xE9l\xE9portation vers la
+    section 2"
   nombreFragment: 8
   tempsAlloue: 40

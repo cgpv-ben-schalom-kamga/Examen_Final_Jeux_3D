@@ -10,6 +10,10 @@ public class DonneesSection : ScriptableObject
     private string nomSection;
     public string NomSection => nomSection;
 
+    [SerializeField, Tooltip("Objectif de la section")]
+    private string objectifSection;
+    public string ObjectifSection => objectifSection;
+
     [SerializeField, Tooltip("Nombre de fragment à collecter dans la section")]
     private int nombreFragment;
     public int NombreFragment => nombreFragment;

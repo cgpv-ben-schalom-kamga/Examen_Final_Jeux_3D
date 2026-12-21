@@ -3,6 +3,8 @@ using TMPro;
 
 public class Chrono : MonoBehaviour
 {
+    [SerializeField, Tooltip("Temps maximal pour completer le jeu")]
+    private float tempsMaximum;
     /// <summary>
     /// Temps ecouler durant le jeu
     /// </summary>
@@ -55,6 +57,7 @@ public class Chrono : MonoBehaviour
 
     /// <summary>
     /// Augmente le temps
+    /// Source pour les balises dans le texte: Unity Technologies. (s. d.). Rich text. TextMesh Pro 4.0. https://docs.unity3d.com/Packages/com.unity.textmeshpro@4.0/manual/RichText.html
     /// </summary>
     void Update()
     {
@@ -62,8 +65,15 @@ public class Chrono : MonoBehaviour
         {
             TempsEcoule += Time.deltaTime;
             tempsTotal += Time.deltaTime;
-            texteChronoTotal.text = tempsTotal.ToString("F1"); //un chiffre apres la virgule
-            texteChronoSection.text = TempsEcoule.ToString("F1"); 
+
+            if(tempsTotal > tempsMaximum)
+            {
+                actif = false;
+                GestionParcours.Instance.TerminerPartie("Temps écoulé.");
+            }
+
+            texteChronoTotal.text ="<B>Temps total : </B>"+ tempsTotal.ToString("F1")+ " s"; //un chiffre apres la virgule
+            texteChronoSection.text = "<B>Temps section : </B>" + TempsEcoule.ToString("F1")+ " s"; 
             if(TempsEcoule > tempsLimite)
                 texteChronoSection.color = Color.red;
         }
@@ -81,5 +91,4 @@ public class Chrono : MonoBehaviour
         texteChronoSection.color = Color.white;
     }
 
- 
 }

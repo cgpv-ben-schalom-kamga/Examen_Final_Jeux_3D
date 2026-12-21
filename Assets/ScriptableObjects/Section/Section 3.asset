@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 187b62fac4b1bb0479b82aee226e5631, type: 3}
-  m_Name: Section2_Batiment
+  m_Name: Section 3
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
-  nomSection: section2
-  nombreFragment: 0
-  tempsAlloue: 30
+  nomSection: Section 3
+  objectifSection: "Ramasser toutes les pi\xE8ces mobiles, puis franchir la ligne
+    d'arriv\xE9e pour terminer la partie."
+  nombreFragment: 3
+  tempsAlloue: 35

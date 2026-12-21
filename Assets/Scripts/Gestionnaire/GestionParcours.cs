@@ -1,3 +1,5 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class GestionParcours : MonoBehaviour
@@ -7,8 +9,22 @@ public class GestionParcours : MonoBehaviour
     [SerializeField, Tooltip("Données sur la section courante")]
     private DonneesSection donneesSection;
 
+    [SerializeField, Tooltip("Texte afficher sur l'ecran de fin")]
+    private TextMeshProUGUI texteEcranFin;
+
+    [SerializeField, Tooltip("Décompte avant le debut du jeu")]
+    private TextMeshProUGUI texteCompteurDepart;
+
+    [SerializeField, Tooltip("Écran de fin de partie")]
+    private GameObject ecranDeFin;
+
+    [SerializeField, Tooltip("Le joueur")]
+    private DeplacementJoueur joueur;
+
+    private Chrono chrono;
+
     private int fragmentsRamasses;
-    private int pointage; //TODO: interface HUD
+    private int pointage;
 
     public DonneesSection SectionActuelle { get => donneesSection; }
 
@@ -22,9 +38,21 @@ public class GestionParcours : MonoBehaviour
     /// </summary>
     public event System.Action<DonneesSection> SectionCommencee;
 
+    /// <summary>
+    /// 
+    /// </summary>
     private void Awake()
     {
         Instance = this;
+        chrono = GetComponent<Chrono>();    
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    private void Start()
+    {
+        StartCoroutine(DecompteAvantDebut());
     }
 
     /// <summary>
@@ -55,5 +83,38 @@ public class GestionParcours : MonoBehaviour
         donneesSection = section;
         fragmentsRamasses = 0;
         SectionCommencee?.Invoke(section);
+    }
+
+    /// <summary>
+    /// Affiche l'écran de fin et bloque
+    /// </summary>
+    /// <param name="message">Le message à afficher</param>
+    public void TerminerPartie(string message)
+    {
+        ecranDeFin.SetActive(true);
+        joueur.PeutBouger = false;
+        chrono.enabled = false;
+        texteEcranFin.text = message;
+    }
+
+    /// <summary>
+    /// Decompte de 3 avant le debut du jeu
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator DecompteAvantDebut()
+    {
+        joueur.PeutBouger = false;
+        chrono.enabled = false;
+        for(int i = 3; i>0; i--)
+        {
+            texteCompteurDepart.text = i.ToString();
+            yield return new WaitForSeconds(1);
+        }
+        texteCompteurDepart.text = "Go";
+        joueur.PeutBouger = true;
+        chrono.enabled = true;
+        yield return new WaitForSeconds(1);
+        //desactiver le champ: suggestion de Claude IA
+        texteCompteurDepart.gameObject.SetActive(false);
     }
 }

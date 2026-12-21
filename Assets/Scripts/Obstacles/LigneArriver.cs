@@ -7,11 +7,6 @@ public class LigneArriver : MonoBehaviour
     [SerializeField, Tooltip("Les pieces requises pour completer le niveau")]
     private GameObject[] piecesRequises;
 
-    [SerializeField, Tooltip("L'écran de fin")]
-    private GameObject ecranFin;
-
-    [SerializeField, Tooltip("Chronometre des sections")]
-    private Chrono chronoSection;
 
     /// <summary>
     /// Termine le parcours de la zone 3 si 
@@ -30,9 +25,7 @@ public class LigneArriver : MonoBehaviour
                     return;
             }
 
-            ecranFin.SetActive(true);
-            other.GetComponent<DeplacementJoueur>().PeutBouger = false;
-            chronoSection.enabled = false;
+            GestionParcours.Instance.TerminerPartie("Bravo parcours terminé");
         }
     }
 

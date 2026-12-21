@@ -10,8 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 187b62fac4b1bb0479b82aee226e5631, type: 3}
-  m_Name: Section3_Montagne
+  m_Name: Section 2
   m_EditorClassIdentifier: Assembly-CSharp::DonneesSection
-  nomSection: section3
-  nombreFragment: 3
-  tempsAlloue: 35
+  nomSection: Section 2
+  objectifSection: "Franchir tous les obstacles afin d'acc\xE9der au portail de t\xE9l\xE9portation
+    vers la section 3. Vous pouvez utiliser un booster qui vous rendra invincible
+    pendant 3 secondes."
+  nombreFragment: 0
+  tempsAlloue: 30
